@@ -8,8 +8,13 @@ import Calendar from '@/components/Calendar'
 import Globe from '@/components/Globe'
 import Journal from '@/components/Journal'
 import Contact from '@/components/Contact'
+import { getShows } from '@/lib/shows'
 
-export default function Home() {
+// Re-reads the shows calendar at most every 10 minutes. Must be a literal.
+export const revalidate = 600
+
+export default async function Home() {
+  const shows = await getShows()
   return (
     <>
       <Hero />
@@ -20,6 +25,7 @@ export default function Home() {
       <Artist />
       <Calendar
         id="shows"
+        shows={shows}
         showLive
         eyebrow="Catch Malhar live"
         title="Where you can hear him next."

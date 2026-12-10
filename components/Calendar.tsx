@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Reveal from './Reveal'
-import { bookings, liveShows, sampleShows, site, type Show } from '@/lib/site'
+import { bookings, sampleShows, site, type Show } from '@/lib/site'
 import EnquireButton from './EnquireButton'
 import { shortDate } from '@/lib/enquire'
 
@@ -36,6 +36,8 @@ type Props = {
   showLive?: boolean
   /** Homepage mode: just the upcoming shows, no availability grid. */
   showsOnly?: boolean
+  /** Real shows, fetched on the server. Empty means fall back to samples. */
+  shows?: Show[]
 }
 
 export default function Calendar({
@@ -45,6 +47,7 @@ export default function Calendar({
   lead = 'Browse the calendar and pick a date to see where it stands.',
   showLive = false,
   showsOnly = false,
+  shows: realShows = [],
 }: Props = {}) {
   const [today, setToday] = useState<Date | null>(null)
   const [view, setView] = useState<{ y: number; m: number } | null>(null)
@@ -60,9 +63,9 @@ export default function Calendar({
   const booked = useMemo(() => new Set(bookings.map((b) => b.date)), [])
   const shows: Show[] = useMemo(() => {
     if (!(showLive || showsOnly) || !today) return []
-    return liveShows.length ? liveShows : sampleShows(today)
-  }, [showLive, today])
-  const sample = (showLive || showsOnly) && !liveShows.length
+    return realShows.length ? realShows : sampleShows(today)
+  }, [showLive, showsOnly, today, realShows])
+  const sample = (showLive || showsOnly) && !realShows.length
   const showByDate = useMemo(() => new Map(shows.map((x) => [x.date, x])), [shows])
 
   const cells = useMemo(() => {

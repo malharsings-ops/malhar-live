@@ -8,7 +8,7 @@ import TrackSlider from './TrackSlider'
 import Calendar from './Calendar'
 import MalharShowcase from './MalharShowcase'
 import Contact from './Contact'
-import { formats, inclusions, poolVideos, repertoire, site, type FormatId } from '@/lib/site'
+import { formats, inclusions, poolVideos, repertoire, site, type FormatId, type Show } from '@/lib/site'
 import EnquireButton from './EnquireButton'
 
 const TABS = [
@@ -19,7 +19,7 @@ const TABS = [
   ['contact', 'Enquire'],
 ] as const
 
-export default function Booking() {
+export default function Booking({ shows = [] }: { shows?: Show[] }) {
   const [fid, setFid] = useState<FormatId>('solo')
   const [pickOpen, setPickOpen] = useState(false)
   const detail = useRef<HTMLDivElement>(null)
@@ -198,6 +198,7 @@ Pick the lineup that suits your evening, watch it live, hear the songs and check
 
       <Calendar
         id="live"
+        shows={shows}
         showLive
         eyebrow="Catch us live"
         title="See Malhar on stage."

@@ -11,8 +11,8 @@ export const site = {
   /** Shown as a tap-to-call button. Indian clients call first. */
   phone: '+919527621280',
   phoneLabel: '+91 95276 21280',
-  instagram: 'https://www.instagram.com/malharsings',
-  instagramHandle: '@malharsings',
+  instagram: 'https://www.instagram.com/malharlive',
+  instagramHandle: '@malharlive',
   /** Add a number like '919876543210' to show a WhatsApp button. */
   whatsapp: '919527621280',
   /** Add a path like '/images/malhar-hero.jpg' (file in /public) to replace the hero artwork. */
@@ -23,7 +23,7 @@ export const site = {
   /** Wide photo for the /book page hero. */
   bookImage: '/images/malhar-book.jpg',
   spotifyArtist: 'https://open.spotify.com/artist/2FMfij9wKbvg8yQHf2JJI8',
-  youtube: 'https://www.youtube.com/channel/UCZC-4N8MLmSFi9QRPM8-ojA',
+  youtube: 'https://www.youtube.com/@malharlive96',
 }
 
 /** What a live set is actually made of. Honest with clients, and it is what they search for. */

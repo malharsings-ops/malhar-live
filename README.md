@@ -76,6 +76,29 @@ that shouldn't be undone, and the facts about Malhar that are confirmed.
 Claude reads it automatically. Keep it current; it's what stops a new session
 reintroducing something already decided against.
 
+## Show dates from Google Calendar
+
+Add a show in Google Calendar and it appears on the site, with no code change.
+
+**Setup, once:**
+
+1. In Google Calendar, make a **new** calendar called "Malhar Live — Shows".
+   Use a new one: the next step makes everything on it public.
+2. That calendar → Settings → **Access permissions** → tick *Make available to
+   public*. Copy the **Calendar ID** from "Integrate calendar".
+3. At console.cloud.google.com: new project → enable **Google Calendar API** →
+   Credentials → **Create API key**.
+4. In Vercel → the project → Settings → Environment Variables, add:
+   - `GOOGLE_CALENDAR_ID` — the calendar ID
+   - `GOOGLE_CALENDAR_KEY` — the API key
+5. Redeploy.
+
+**Then, forever after:** add an event. The **title is the venue**, the
+**Location is the city**. The site picks it up within ten minutes.
+
+Delete or move an event and the site follows. If Google is unreachable the
+site keeps showing the last dates rather than breaking.
+
 ## Two people, one repo
 
 Pushing at the same time causes conflicts. `git pull` before you start, and

@@ -82,6 +82,24 @@ screenshot it at desktop (1440) and phone (390) width.
 --sage #9cab92   secondary         --rose #d9826a
 ```
 
+## Shows from Google Calendar
+
+`lib/shows.ts` reads upcoming shows from Google Calendar when two environment
+variables are set in Vercel:
+
+```
+GOOGLE_CALENDAR_ID    e.g. abc123@group.calendar.google.com
+GOOGLE_CALENDAR_KEY   a Google Cloud API key with the Calendar API enabled
+```
+
+Event **title → venue**, event **Location → city** (last comma-separated part).
+The site re-reads the calendar every 10 minutes. If Google is unreachable or
+the variables are unset it falls back to `liveShows`, then to sample dates —
+it never breaks the page.
+
+**The calendar must be public, which makes every event on it public.** Use a
+calendar created only for shows. Never point this at a personal calendar.
+
 ## Known gaps
 
 - `liveShows` is empty, so the calendar shows sample venues with "(sample)" in
