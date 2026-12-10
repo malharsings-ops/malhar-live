@@ -21,8 +21,8 @@ export default function StructuredData() {
         image: `${base}/images/gallery/live-01.jpg`,
         logo: `${base}/brand/malhar-full-copper.svg`,
         description:
-          'Live act of Pune singer-songwriter Malhar Divekar: Bollywood and indie sung live, plus his own original songs.',
-        genre: ['Indie', 'Acoustic', 'Bollywood'],
+          'Live performance project of Pune singer, songwriter and performer Malhar Divekar: Bollywood, Sufi, Indie Pop and Bhajans sung live with vocals and acoustic guitar, plus his own original music.',
+        genre: ['Bollywood', 'Sufi', 'Indie Pop', 'Bhajan', 'Acoustic', 'Indie'],
         foundingLocation: { '@type': 'Place', name: `${site.city}, India` },
         member: { '@id': `${base}/#artist` },
         sameAs,

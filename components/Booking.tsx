@@ -182,8 +182,8 @@ Pick the lineup that suits your evening, watch it live, hear the songs and check
               <p className="eyebrow">Step 4 — hear the songs</p>
               <h2 className="h2">The songs he wrote himself.</h2>
               <p className="lead">
-                A live set is mostly the Bollywood and indie songs your guests already know. These are Malhar&rsquo;s
-                own, and they travel with every lineup.
+                A live set leans on the Bollywood, Sufi, Indie Pop and Bhajans your guests already know. These are
+                Malhar&rsquo;s own songs, and they travel with every lineup.
               </p>
             </Reveal>
             <Reveal delay={100}>

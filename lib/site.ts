@@ -28,8 +28,9 @@ export const site = {
 
 /** What a live set is actually made of. Honest with clients, and it is what they search for. */
 export const repertoire = {
-  lead: 'Bollywood and indie favourites, with his own songs woven through the night.',
-  tags: ['Bollywood', 'Indie', 'Acoustic covers', 'Malhar originals', 'Requests welcome'],
+  lead:
+    'Bollywood, Sufi, Indie Pop and soulful Bhajans, plus interactive jamming sessions — familiar favourites brought to life with vocals and acoustic guitar.',
+  tags: ['Bollywood', 'Sufi', 'Indie Pop', 'Bhajans', 'Jamming sessions', 'Malhar originals'],
 }
 
 export type Track = { id: string; title: string }
@@ -225,7 +226,7 @@ export type Booking = { date: string; city: string }
 export const bookings: Booking[] = []
 
 export const stats = [
-  { value: '2250+', label: 'Live shows', note: 'Performed to date' },
-  { value: '3', label: 'Countries', note: 'India, Kuwait & Ghana' },
-  { value: 'Bollywood', label: 'Indie & originals', note: 'Requests always welcome' },
+  { value: '1600+', label: 'Live shows', note: 'Performed to date' },
+  { value: '3', label: 'Countries', note: 'Pune, Kuwait & West Africa' },
+  { value: 'Sufi to Pop', label: 'And his originals', note: 'Requests always welcome' },
 ]

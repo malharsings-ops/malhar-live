@@ -9,13 +9,18 @@ export default function About() {
           <p className="eyebrow">Discover Malhar Live</p>
           <h2 className="h2">Where every song feels like a conversation.</h2>
           <p className="lead">
-            Malhar Live is the live performance project of {site.artist}, a {site.city}-based singer who writes and
-            performs his own songs. Live, he plays the Bollywood and indie music a room already loves, and slips his
-            originals in among them.
+            Malhar Live is the live performance project of {site.city}-based singer, songwriter and performer{' '}
+            {site.artist}.
           </p>
           <p className="lead">
-            Choose the setting that suits your celebration: a Solo with voice and guitar, a Duo with harmonies, or a
-            full Trio for a bigger night.
+            Blending Bollywood, Sufi, Indie Pop and devotional music with soulful Bhajans and interactive jamming
+            sessions, Malhar brings a versatile live music experience to every stage. Performing with vocals and
+            acoustic guitar, his repertoire spans familiar favourites that audiences love, delivered with his own
+            musical touch.
+          </p>
+          <p className="lead">
+            Alongside his live performances, Malhar writes, composes and performs original music, expressing his own
+            sound and artistic identity through original releases.
           </p>
         </Reveal>
         <Reveal delay={120}>

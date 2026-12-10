@@ -14,7 +14,8 @@ export default function Releases() {
           <p className="eyebrow">Malhar Divekar · Original Songs</p>
           <h2 className="h2">Songs from the heart.</h2>
           <p className="lead">
-            Away from the covers, these are Malhar&rsquo;s own songs — written, sung and released by him.
+            Alongside the live sets, Malhar writes, composes and performs his own original music — songs that
+            reflect his personal sound, stories and musical influences.
           </p>
           {site.spotifyArtist && (
             <a className="btn btn-ghost spotify-follow" href={site.spotifyArtist} target="_blank" rel="noopener noreferrer">

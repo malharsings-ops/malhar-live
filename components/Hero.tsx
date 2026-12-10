@@ -4,7 +4,7 @@ import SocialRail from './SocialRail'
 import { site } from '@/lib/site'
 
 const PROOF = [
-  ['2250+', 'live shows'],
+  ['1600+', 'live shows'],
   ['3', 'countries'],
   ['Pune', 'home base'],
 ]
@@ -25,17 +25,18 @@ export default function Hero() {
 
       <div className="container hero-grid has-bg">
         <div>
-          <p className="eyebrow">Indie singer-songwriter · {site.city}</p>
+          <p className="eyebrow">Singer · Songwriter · Performer · {site.city}</p>
           <h1 className="h1">
             MALHAR
             <br />
             LIVE
           </h1>
           <p className="hero-by">by {site.artist}</p>
-          <p className="hero-tag">Soulful originals, played live.</p>
+          <p className="hero-tag">Live performances &amp; original music.</p>
           <p className="hero-copy">
-            Bollywood and indie, sung live with voice and acoustic guitar — plus songs Malhar writes himself. More
-            than 2250 nights of it, from Pune to Kuwait and West Africa.
+            From Bollywood, Sufi and Indie Pop to soulful Bhajans and musical jamming sessions, Malhar Live brings
+            familiar favourites to life through vocals and acoustic guitar — alongside original music he writes,
+            composes and performs himself.
           </p>
           <div className="hero-cta">
             <a href="/#music" className="btn btn-gold">

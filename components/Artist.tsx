@@ -8,24 +8,31 @@ export default function Artist() {
         <Reveal>
           <p className="eyebrow">The artist behind the music</p>
           <h2 className="h2" style={{ maxWidth: 820 }}>
-            A voice shaped by Lucky Ali, with a sound of his own.
+            Soulful melodies. Honest stories. A sound of his own.
           </h2>
         </Reveal>
         <Reveal delay={100}>
           <div className="prose">
             <p>
-              {site.artist} is a singer-songwriter based in {site.city}. Inspired by the effortless, soulful storytelling
-              of Lucky Ali, he writes songs that feel honest, warm and close.
+              {site.artist} is a {site.city}-based singer, songwriter and performer whose music blends emotion, melody
+              and honest storytelling, creating a musical identity that is distinctly his own.
+            </p>
+            <p>Malhar Live brings together two sides of his musical journey.</p>
+            <p>
+              As a live performer, Malhar presents a versatile repertoire of Bollywood, Sufi, Indie Pop, Bhajans and
+              interactive jamming sessions, bringing familiar favourites to life through vocals and acoustic guitar.
             </p>
             <p>
-              Malhar Live is where those songs meet the room. More than 2250 shows have taken him from Pune&rsquo;s
-              listening rooms to stages in Kuwait and West Africa, and the set has stayed the same at heart: his own
-              songs, sung live, with nothing hiding behind them.
+              As an independent artist, he writes, composes and performs his own original music, creating songs that
+              reflect his personal sound, stories and musical influences.
             </p>
             <p>
-              On stage the set belongs to the room: the Bollywood and indie songs everyone already knows, sung live
-              with voice and guitar, and his own songs placed where they land best. Some nights it is a voice and a
-              guitar. Others it is a full band.
+              With over 1,600 live shows across Pune, Kuwait and West Africa, Malhar has performed at private
+              celebrations, weddings, corporate events and intimate musical gatherings.
+            </p>
+            <p>
+              From an intimate Solo performance with voice and guitar to a Duo with harmonies or a full Trio, every
+              format brings its own character to the stage.
             </p>
           </div>
         </Reveal>

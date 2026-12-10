@@ -223,8 +223,8 @@ export default function Globe() {
           <p className="eyebrow">Our performance journey</p>
           <h2 className="h2">Music beyond boundaries.</h2>
           <p className="lead" style={{ marginLeft: 0 }}>
-            2250+ live shows from Pune to Kuwait and Ghana. Select a city to see its place on the globe, or drag the
-            globe to turn it.
+            1600+ live shows across Pune, Kuwait and West Africa. Select a city to see its place on the globe, or
+            drag the globe to turn it.
           </p>
         </Reveal>
 
@@ -266,8 +266,8 @@ export default function Globe() {
               ))}
             </div>
             <p className="fineprint">
-              2250+ shows across India, Kuwait and West Africa, including many of Pune’s best venues. Planning an event
-              elsewhere? Just ask.
+              1600+ shows across Pune, Kuwait and West Africa, at private celebrations, weddings, corporate events
+              and intimate musical gatherings. Planning something elsewhere? Just ask.
             </p>
           </div>
         </div>
