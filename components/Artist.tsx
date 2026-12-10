@@ -1,5 +1,5 @@
 import Reveal from './Reveal'
-import { site } from '@/lib/site'
+import { award, site } from '@/lib/site'
 
 export default function Artist() {
   return (
@@ -11,31 +11,47 @@ export default function Artist() {
             Soulful melodies. Honest stories. A sound of his own.
           </h2>
         </Reveal>
-        <Reveal delay={100}>
-          <div className="prose">
-            <p>
+        <div className="artist-grid">
+          <Reveal delay={100}>
+            <div className="prose">
+              <p>
               {site.artist} is a {site.city}-based singer, songwriter and performer whose music blends emotion, melody
               and honest storytelling, creating a musical identity that is distinctly his own.
-            </p>
-            <p>Malhar Live brings together two sides of his musical journey.</p>
-            <p>
+              </p>
+              <p>Malhar Live brings together two sides of his musical journey.</p>
+              <p>
               As a live performer, Malhar presents a versatile repertoire of Bollywood, Sufi, Indie Pop, Bhajans and
               interactive jamming sessions, bringing familiar favourites to life through vocals and acoustic guitar.
-            </p>
-            <p>
+              </p>
+              <p>
               As an independent artist, he writes, composes and performs his own original music, creating songs that
               reflect his personal sound, stories and musical influences.
-            </p>
-            <p>
+              </p>
+              <p>
               With over 1,600 live shows across Pune, Kuwait and West Africa, Malhar has performed at private
               celebrations, weddings, corporate events and intimate musical gatherings.
-            </p>
-            <p>
+              </p>
+              <p>
               From an intimate Solo performance with voice and guitar to a Duo with harmonies or a full Trio, every
               format brings its own character to the stage.
-            </p>
-          </div>
-        </Reveal>
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={160}>
+            <figure className="award">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={award.image} alt={award.alt} loading="lazy" />
+              <figcaption>
+                <span className="award-tag">Recognition</span>
+                <b>{award.title}</b>
+                <small>
+                  {award.event} · {award.city} · {award.year}
+                </small>
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

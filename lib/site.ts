@@ -162,6 +162,16 @@ export const inclusions = {
   ],
 }
 
+/** Recognition. Confirm the exact official wording of the award with Malhar. */
+export const award = {
+  title: 'Young Artist Award',
+  event: 'Kothrud Sanskrutik Mahotsav',
+  city: 'Pune',
+  year: '2019',
+  image: '/images/award-kothrud-2019.jpg',
+  alt: 'Malhar Divekar receiving the Young Artist Award at the Kothrud Sanskrutik Mahotsav, Pune, 2019',
+}
+
 export type Show = { date: string; venue: string; city: string }
 
 const SAMPLE_VENUES: [string, string][] = [

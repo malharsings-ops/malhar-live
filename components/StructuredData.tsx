@@ -1,4 +1,4 @@
-import { destinations, gallery, site, tracks } from '@/lib/site'
+import { award, destinations, gallery, site, tracks } from '@/lib/site'
 
 const base = 'https://malhar-live.vercel.app'
 
@@ -26,6 +26,7 @@ export default function StructuredData() {
         foundingLocation: { '@type': 'Place', name: `${site.city}, India` },
         member: { '@id': `${base}/#artist` },
         sameAs,
+        award: `${award.title} — ${award.event}, ${award.city} (${award.year})`,
         email: site.email,
         telephone: site.phone,
         areaServed: destinations.map((d) => ({ '@type': 'Place', name: `${d.name}, ${d.country}` })),
@@ -38,6 +39,7 @@ export default function StructuredData() {
         url: base,
         image: gallery[0]?.src ? `${base}${gallery[0].src}` : undefined,
         address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'IN' },
+        award: `${award.title} — ${award.event}, ${award.city} (${award.year})`,
         sameAs,
       },
       ...tracks.map((t) => ({
