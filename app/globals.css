@@ -2707,3 +2707,7 @@ html, body { overflow-x: clip; }
   font-family: var(--sans); font-size: 11px; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--gold);
 }
+.shows-empty {
+  margin: 18px 0 0; max-width: 620px; color: var(--muted);
+  line-height: 1.75; font-size: 0.98rem;
+}

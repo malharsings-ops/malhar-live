@@ -36,8 +36,10 @@ type Props = {
   showLive?: boolean
   /** Homepage mode: just the upcoming shows, no availability grid. */
   showsOnly?: boolean
-  /** Real shows, fetched on the server. Empty means fall back to samples. */
+  /** Real shows, fetched on the server. */
   shows?: Show[]
+  /** False once a live calendar is connected — then an empty list means empty. */
+  allowSamples?: boolean
 }
 
 export default function Calendar({
@@ -48,6 +50,7 @@ export default function Calendar({
   showLive = false,
   showsOnly = false,
   shows: realShows = [],
+  allowSamples = true,
 }: Props = {}) {
   const [today, setToday] = useState<Date | null>(null)
   const [view, setView] = useState<{ y: number; m: number } | null>(null)
@@ -63,9 +66,10 @@ export default function Calendar({
   const booked = useMemo(() => new Set(bookings.map((b) => b.date)), [])
   const shows: Show[] = useMemo(() => {
     if (!(showLive || showsOnly) || !today) return []
-    return realShows.length ? realShows : sampleShows(today)
-  }, [showLive, showsOnly, today, realShows])
-  const sample = (showLive || showsOnly) && !realShows.length
+    if (realShows.length) return realShows
+    return allowSamples ? sampleShows(today) : []
+  }, [showLive, showsOnly, today, realShows, allowSamples])
+  const sample = (showLive || showsOnly) && allowSamples && !realShows.length
   const showByDate = useMemo(() => new Map(shows.map((x) => [x.date, x])), [shows])
 
   const cells = useMemo(() => {
@@ -124,6 +128,11 @@ export default function Calendar({
           </Reveal>
           <Reveal delay={80}>
             {sample && <p className="sample-tag">Sample listing · real dates coming soon</p>}
+            {shows.length === 0 && !allowSamples && (
+              <p className="shows-empty">
+                No dates announced just yet. Message Malhar about an evening of your own.
+              </p>
+            )}
             <div className="shows-list">
               {shows.map((x) => {
                 const d = new Date(`${x.date}T00:00:00`)
@@ -300,6 +309,18 @@ export default function Calendar({
             </div>
           </div>
         </Reveal>
+
+        {showLive && shows.length === 0 && !allowSamples && today && (
+          <Reveal delay={140}>
+            <div className="show-head">
+              <p className="eyebrow">Upcoming live shows</p>
+            </div>
+            <p className="shows-empty">
+              No dates announced just yet. Pick any date above and message Malhar — most of his evenings are
+              booked privately rather than listed.
+            </p>
+          </Reveal>
+        )}
 
         {showLive && shows.length > 0 && (
           <Reveal delay={140}>

@@ -84,21 +84,23 @@ screenshot it at desktop (1440) and phone (390) width.
 
 ## Shows from Google Calendar
 
-`lib/shows.ts` reads upcoming shows from Google Calendar when two environment
-variables are set in Vercel:
+`lib/shows.ts`. Malhar uses his **own existing calendar** and colours gigs
+**Tangerine**; only events with `colorId === "6"` are published, so personal
+entries never reach the site. Read via a **service account**, so the calendar
+stays private — do not switch this to a public calendar and an API key, which
+would expose every event on it.
 
 ```
-GOOGLE_CALENDAR_ID    e.g. abc123@group.calendar.google.com
-GOOGLE_CALENDAR_KEY   a Google Cloud API key with the Calendar API enabled
+GOOGLE_CALENDAR_ID        his calendar id
+GOOGLE_SA_EMAIL           service account email, shared on the calendar read-only
+GOOGLE_SA_PRIVATE_KEY     its private key (PEM; \n escapes are handled)
+GOOGLE_CALENDAR_COLOR_ID  optional, defaults to "6"
 ```
 
-Event **title → venue**, event **Location → city** (last comma-separated part).
-The site re-reads the calendar every 10 minutes. If Google is unreachable or
-the variables are unset it falls back to `liveShows`, then to sample dates —
-it never breaks the page.
-
-**The calendar must be public, which makes every event on it public.** Use a
-calendar created only for shows. Never point this at a personal calendar.
+Title → venue, Location → city. Re-read every 10 minutes. Any failure logs and
+falls back to `liveShows` rather than breaking the page. Once a calendar is
+connected `fromCalendar` is true and **sample dates are never shown again** —
+an empty list renders an honest "no dates announced" message.
 
 ## Known gaps
 

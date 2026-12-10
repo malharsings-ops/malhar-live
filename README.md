@@ -78,26 +78,47 @@ reintroducing something already decided against.
 
 ## Show dates from Google Calendar
 
-Add a show in Google Calendar and it appears on the site, with no code change.
+Malhar keeps using **his existing calendar**, exactly as he does now. He
+already colours gigs **Tangerine** — only those events go on the website.
+Everything else on his calendar is ignored and **nothing becomes public**.
 
-**Setup, once:**
+Add a tangerine event, it appears on the site within ten minutes. Move it,
+the site moves it. Delete it, it goes.
 
-1. In Google Calendar, make a **new** calendar called "Malhar Live — Shows".
-   Use a new one: the next step makes everything on it public.
-2. That calendar → Settings → **Access permissions** → tick *Make available to
-   public*. Copy the **Calendar ID** from "Integrate calendar".
-3. At console.cloud.google.com: new project → enable **Google Calendar API** →
-   Credentials → **Create API key**.
-4. In Vercel → the project → Settings → Environment Variables, add:
-   - `GOOGLE_CALENDAR_ID` — the calendar ID
-   - `GOOGLE_CALENDAR_KEY` — the API key
-5. Redeploy.
+- Event **title** → the venue
+- Event **Location** → the city (the part after the last comma)
 
-**Then, forever after:** add an event. The **title is the venue**, the
-**Location is the city**. The site picks it up within ten minutes.
+### Setting it up, once
 
-Delete or move an event and the site follows. If Google is unreachable the
-site keeps showing the last dates rather than breaking.
+**1. Make a service account** (this is what keeps the calendar private)
+
+- console.cloud.google.com → create a project
+- APIs & Services → Library → enable **Google Calendar API**
+- Credentials → Create credentials → **Service account** → name it, create
+- Open it → **Keys** → Add key → Create new key → **JSON** → it downloads
+
+**2. Share the calendar with it, read-only**
+
+- Open the JSON and copy `client_email` (ends `.iam.gserviceaccount.com`)
+- Google Calendar → his calendar → Settings → **Share with specific people**
+  → Add → paste that email → permission **See all event details** → Send
+
+**3. Add three settings in Vercel** (Settings → Environment Variables)
+
+| Name | Value |
+|---|---|
+| `GOOGLE_CALENDAR_ID` | his calendar id — usually his Gmail address |
+| `GOOGLE_SA_EMAIL` | `client_email` from the JSON |
+| `GOOGLE_SA_PRIVATE_KEY` | `private_key` from the JSON, the whole block including BEGIN/END |
+
+**4. Redeploy.**
+
+Optional: `GOOGLE_CALENDAR_COLOR_ID` changes which colour is published —
+`6` is Tangerine and is the default. Set it to `any` to publish every event,
+which you almost certainly do not want on a personal calendar.
+
+Once connected, the sample dates stop appearing for good. If he has no
+upcoming gigs the site says so plainly instead of inventing any.
 
 ## Two people, one repo
 

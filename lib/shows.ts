@@ -1,19 +1,29 @@
 import { liveShows, type Show } from './site'
 
 /**
- * Upcoming shows, read from Google Calendar when it is configured.
+ * Upcoming shows, read from Malhar's own Google Calendar.
  *
- * Set two environment variables in Vercel and this takes over automatically —
- * no code change, no redeploy needed beyond the next build:
+ * He already colour-codes gigs **Tangerine**, so only those are published.
+ * Everything else on the calendar — personal events, anything not a public
+ * show — is ignored. Google's colour id for Tangerine is "6".
  *
- *   GOOGLE_CALENDAR_ID   the calendar's ID, e.g. abc123@group.calendar.google.com
- *   GOOGLE_CALENDAR_KEY  a Google Cloud API key with the Calendar API enabled
+ * Two ways to connect, set in Vercel's environment variables:
  *
- * The calendar must be public, so it must be a calendar used ONLY for shows
- * people are allowed to see. Never point this at a personal calendar.
+ * 1. Service account (recommended — the calendar stays PRIVATE):
+ *      GOOGLE_CALENDAR_ID        his calendar id, often his gmail address
+ *      GOOGLE_SA_EMAIL           the service account's email
+ *      GOOGLE_SA_PRIVATE_KEY     its private key, the whole PEM block
+ *    Then share the calendar with GOOGLE_SA_EMAIL ("See all event details").
+ *    Nothing becomes public.
  *
- * Event title  -> venue
- * Location     -> city
+ * 2. API key (only for a calendar that is already public — everything on a
+ *    public calendar is readable by anyone, so never use this for a personal one):
+ *      GOOGLE_CALENDAR_ID
+ *      GOOGLE_CALENDAR_KEY
+ *
+ * Optional:
+ *      GOOGLE_CALENDAR_COLOR_ID  defaults to "6" (Tangerine).
+ *                                Set to "any" to publish every event.
  */
 
 type GCalEvent = {
@@ -21,12 +31,19 @@ type GCalEvent = {
   location?: string
   status?: string
   visibility?: string
+  colorId?: string
   start?: { date?: string; dateTime?: string }
 }
 
-/** How often the site re-reads the calendar, in seconds. Mirrors the
- *  `export const revalidate` literal in app/page.tsx and app/book/page.tsx. */
+/** Mirrors the `export const revalidate` literal in the page files. */
 const REVALIDATE = 600
+const TANGERINE = '6'
+
+export type ShowsResult = {
+  shows: Show[]
+  /** True once a calendar is connected. Sample dates are then never shown. */
+  fromCalendar: boolean
+}
 
 function toShow(e: GCalEvent): Show | null {
   const raw = e.start?.date ?? e.start?.dateTime
@@ -40,33 +57,92 @@ function toShow(e: GCalEvent): Show | null {
   }
 }
 
-/**
- * Returns the shows to display. Google Calendar first, then anything hand-written
- * in `liveShows`, then an empty list — which makes the calendar fall back to
- * sample dates. Never throws: if Google is unreachable the site still renders.
- */
-export async function getShows(): Promise<Show[]> {
-  const id = process.env.GOOGLE_CALENDAR_ID
-  const key = process.env.GOOGLE_CALENDAR_KEY
-  if (!id || !key) return liveShows
+/** Signs a JWT with the service account key and swaps it for an access token. */
+async function serviceAccountToken(email: string, pem: string): Promise<string | null> {
+  const { createSign } = await import('node:crypto')
+  const now = Math.floor(Date.now() / 1000)
+  const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url')
+  const unsigned =
+    `${b64({ alg: 'RS256', typ: 'JWT' })}.` +
+    b64({
+      iss: email,
+      scope: 'https://www.googleapis.com/auth/calendar.readonly',
+      aud: 'https://oauth2.googleapis.com/token',
+      iat: now,
+      exp: now + 3600,
+    })
 
-  const url =
-    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(id)}/events` +
-    `?key=${encodeURIComponent(key)}` +
-    `&timeMin=${encodeURIComponent(new Date().toISOString())}` +
-    `&singleEvents=true&orderBy=startTime&maxResults=50`
+  const signer = createSign('RSA-SHA256')
+  signer.update(unsigned)
+  // Vercel stores newlines as the two characters \n, so put them back.
+  const assertion = `${unsigned}.${signer.sign(pem.replace(/\\n/g, '\n'), 'base64url')}`
+
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion,
+    }),
+    next: { revalidate: 3000 },
+  })
+  if (!res.ok) {
+    console.error(`[shows] token exchange failed: ${res.status} ${await res.text()}`)
+    return null
+  }
+  const json = (await res.json()) as { access_token?: string }
+  return json.access_token ?? null
+}
+
+/**
+ * Never throws. If the calendar can't be read the site falls back to whatever
+ * is in `liveShows` rather than showing an error or an empty page.
+ */
+export async function getShows(): Promise<ShowsResult> {
+  const id = process.env.GOOGLE_CALENDAR_ID
+  const apiKey = process.env.GOOGLE_CALENDAR_KEY
+  const saEmail = process.env.GOOGLE_SA_EMAIL
+  const saKey = process.env.GOOGLE_SA_PRIVATE_KEY
+  const wantColor = process.env.GOOGLE_CALENDAR_COLOR_ID ?? TANGERINE
+
+  if (!id || (!apiKey && !(saEmail && saKey))) return { shows: liveShows, fromCalendar: false }
+
+  const params = new URLSearchParams({
+    timeMin: new Date().toISOString(),
+    singleEvents: 'true',
+    orderBy: 'startTime',
+    maxResults: '50',
+    showDeleted: 'false',
+  })
+  const headers: Record<string, string> = {}
 
   try {
-    const res = await fetch(url, { next: { revalidate: REVALIDATE } })
+    if (saEmail && saKey) {
+      const token = await serviceAccountToken(saEmail, saKey)
+      if (!token) return { shows: liveShows, fromCalendar: false }
+      headers.Authorization = `Bearer ${token}`
+    } else if (apiKey) {
+      params.set('key', apiKey)
+    }
+
+    const res = await fetch(
+      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(id)}/events?${params}`,
+      { headers, next: { revalidate: REVALIDATE } },
+    )
     if (!res.ok) {
       console.error(`[shows] Google Calendar returned ${res.status}`)
-      return liveShows
+      return { shows: liveShows, fromCalendar: false }
     }
+
     const data = (await res.json()) as { items?: GCalEvent[] }
-    const shows = (data.items ?? []).map(toShow).filter((s): s is Show => s !== null)
-    return shows.length ? shows : liveShows
+    const items = data.items ?? []
+    // Only the colour he marks gigs with. Events left on the calendar's default
+    // colour carry no colorId at all, so personal entries drop out here.
+    const picked = wantColor === 'any' ? items : items.filter((e) => e.colorId === wantColor)
+    const shows = picked.map(toShow).filter((s): s is Show => s !== null)
+    return { shows, fromCalendar: true }
   } catch (err) {
     console.error('[shows] could not read Google Calendar:', err)
-    return liveShows
+    return { shows: liveShows, fromCalendar: false }
   }
 }

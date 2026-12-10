@@ -14,7 +14,7 @@ import { getShows } from '@/lib/shows'
 export const revalidate = 600
 
 export default async function Home() {
-  const shows = await getShows()
+  const { shows, fromCalendar } = await getShows()
   return (
     <>
       <Hero />
@@ -26,6 +26,7 @@ export default async function Home() {
       <Calendar
         id="shows"
         shows={shows}
+        allowSamples={!fromCalendar}
         showLive
         eyebrow="Catch Malhar live"
         title="Where you can hear him next."
