@@ -1,217 +1,72 @@
-# Malhar Live - Website
+# Malhar Live
 
-Premium acoustic live music performance portfolio and booking platform built with Next.js, TypeScript, and Tailwind CSS.
+The official site for **Malhar Divekar** — singer, songwriter and performer.
+Live at **https://malharlive.com**.
 
-## 🚀 Quick Start
+Next.js 15 (App Router) + TypeScript, deployed on Vercel.
 
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
+## Running it on your Mac
 
-### Installation
+You need **Node.js 18 or newer** (nodejs.org) and git.
 
-1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/malhar-live.git
+git clone https://github.com/malharsings-ops/malhar-live.git
 cd malhar-live
-```
-
-2. Install dependencies:
-```bash
 npm install
-# or
-yarn install
-```
-
-3. Create environment variables:
-```bash
-cp .env.example .env.local
-```
-
-4. Fill in the `.env.local` file with:
-   - Cloudinary cloud name
-   - Formspree form ID (for contact form)
-   - Spotify client ID (optional)
-   - Site URL
-
-5. Run development server:
-```bash
 npm run dev
-# or
-yarn dev
 ```
 
-6. Open [http://localhost:3000](http://localhost:3000) in your browser
+Open **http://localhost:3000**. Edits appear straight away. Nothing you do
+here touches the live site until you push.
 
-## 📁 Project Structure
+## Making a change
 
-```
-malhar-live/
-├── app/
-│   ├── layout.tsx              # Root layout
-│   ├── page.tsx                # Homepage
-│   ├── globals.css             # Global styles
-│   ├── about/
-│   │   └── page.tsx
-│   ├── gallery/
-│   │   └── page.tsx
-│   └── music/
-│       └── page.tsx
-├── components/
-│   ├── Navbar.tsx              # Navigation bar
-│   ├── Footer.tsx              # Footer
-│   ├── Hero.tsx                # Hero section
-│   ├── FeaturedMusic.tsx        # Music showcase
-│   ├── ServiceSelector.tsx      # Service tiers
-│   ├── Gallery.tsx             # Photo gallery
-│   ├── Testimonials.tsx        # Client testimonials
-│   └── CTA.tsx                 # Call to action
-├── public/
-│   ├── images/                 # Static images
-│   └── icons/                  # SVG icons
-├── data/
-│   ├── content.ts              # Site content
-│   └── services.ts             # Service data
-├── lib/
-│   └── utils.ts                # Utility functions
-├── package.json
-├── tsconfig.json
-├── tailwind.config.ts
-├── next.config.js
-└── postcss.config.js
-```
+Most content — phone number, genres, songs, photos, show dates, bio facts —
+is in **`lib/site.ts`**. Edit that file and the site updates.
 
-## 🎨 Brand Colors
-
-- **Primary**: #D4AF37 (Gold)
-- **Secondary**: #1a2332 (Navy)
-- **Accent**: #F5F1E8 (Cream)
-- **Dark**: #0f1419 (Near Black)
-
-## 📱 Features
-
-- ✅ Responsive design (mobile-first)
-- ✅ Dark mode support (via system preferences)
-- ✅ SEO optimized
-- ✅ Fast performance
-- ✅ Accessible components
-- ✅ Cloudinary image integration
-- ✅ Spotify music embeds
-- ✅ Contact form ready
-
-## 🔧 Configuration
-
-### Cloudinary Setup
-1. Sign up at [cloudinary.com](https://cloudinary.com)
-2. Get your Cloud Name
-3. Add to `.env.local`:
-```
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
-```
-
-### Email Form (Formspree)
-1. Sign up at [formspree.io](https://formspree.io)
-2. Create a new form
-3. Get form ID
-4. Add to `.env.local`:
-```
-NEXT_PUBLIC_FORMSPREE_ID=your_form_id
-```
-
-### Domain Configuration
-Point your domain DNS to Vercel:
-1. Get nameservers from Vercel
-2. Update domain DNS settings
-3. Vercel auto-configures SSL
-
-## 📝 Content Editing
-
-All content is stored in:
-- `/data/content.ts` - Main content
-- `/data/services.ts` - Service details
-- Component files - Component text
-
-Edit these files to update website content.
-
-## 🚀 Deployment
-
-### Deploy to Vercel
-
-1. Push code to GitHub:
-```bash
-git add .
-git commit -m "Initial commit"
-git push origin main
-```
-
-2. Go to [vercel.com](https://vercel.com)
-3. Import GitHub repository
-4. Add environment variables
-5. Deploy
-
-Vercel auto-deploys on every git push.
-
-## 🎯 Next Steps
-
-1. **Content**: Update artist bio, testimonials, service descriptions
-2. **Images**: Add Cloudinary images via content files
-3. **Music**: Link Spotify tracks in FeaturedMusic component
-4. **Services Subdomain**: Set up live.malharLive.com separately
-5. **Analytics**: Add Google Analytics in layout.tsx
-
-## 📧 Contact Form
-
-Form redirects to: **malharsings@gmail.com**
-
-Configure in `.env.local` or update in components as needed.
-
-## 🔐 Security
-
-- TypeScript for type safety
-- Environment variables for sensitive data
-- CORS enabled for Spotify/Cloudinary
-- CSP headers configured
-- XSS protection enabled
-
-## 📊 Performance
-
-- ✅ Lighthouse score: 90+
-- ✅ Core Web Vitals: Good
-- ✅ Image optimization: Automatic
-- ✅ Code splitting: Automatic
-- ✅ Caching: Configured
-
-## 🧪 Testing
+Before pushing, check it builds:
 
 ```bash
-# Run linting
-npm run lint
-
-# Build for production
-npm run build
-
-# Start production server
-npm run start
+npx tsc --noEmit
+npx next build
 ```
 
-## 📚 Dependencies
+Then:
 
-- **next**: ^15.0.0 - React framework
-- **react**: ^18.2.0 - UI library
-- **typescript**: ^5.3.0 - Type safety
-- **tailwindcss**: ^3.3.5 - Styling
-- **axios**: ^1.6.0 - HTTP client
+```bash
+git pull          # always, in case someone else pushed
+git add -A
+git commit -m "what changed"
+git push
+```
 
-## 📄 License
+Vercel builds `main` and deploys to malharlive.com in about a minute. If the
+build fails, nothing deploys and the live site is untouched.
 
-© 2026 Malhar Live. All rights reserved.
+## Working with Claude Code
 
-## 🤝 Support
+```bash
+npm install -g @anthropic-ai/claude-code
+cd malhar-live
+claude
+```
 
-Contact: malharsings@gmail.com
-Instagram: @malharsings
+**`CLAUDE.md` in this folder is the project brief** — the stack, the rules
+that shouldn't be undone, and the facts about Malhar that are confirmed.
+Claude reads it automatically. Keep it current; it's what stops a new session
+reintroducing something already decided against.
 
----
+## Two people, one repo
 
-**Last Updated**: October 20, 2026
-**Status**: 🚀 Production Ready
+Pushing at the same time causes conflicts. `git pull` before you start, and
+tell the other person when you're working on it.
+
+## Project layout
+
+```
+app/           routes: / , /about , /book , /journal
+components/    one per section of the page
+lib/site.ts    all the content
+public/images  photos      public/brand  logo files
+app/globals.css  all the styling (hand-written, not Tailwind)
+```
