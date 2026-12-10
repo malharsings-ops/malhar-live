@@ -17,7 +17,7 @@ export const site = {
   whatsapp: '919527621280',
   /** Add a path like '/images/malhar-hero.jpg' (file in /public) to replace the hero artwork. */
   /** Portrait crop (used in the Meet Malhar section). */
-  heroImage: '/images/gallery/studio-02.jpg',
+  heroImage: '/images/gallery/bw-01.jpg',
   /** Wide full-bleed hero photo. */
   heroWide: '/images/malhar-hero-wide.jpg',
   /** Wide photo for the /book page hero. */
@@ -193,21 +193,24 @@ export type Photo = { src?: string; alt: string }
 
 /** Replace with real photos: { src: '/images/photo-01.jpg', alt: 'Malhar live at …' } */
 export const gallery: Photo[] = [
+  { src: '/images/gallery/lake-01.jpg', alt: 'Malhar singing into the mic with his guitar beside a lake' },
   { src: '/images/gallery/live-01.jpg', alt: 'Malhar singing live under stage lights' },
-  { src: '/images/gallery/live-02.jpg', alt: 'Malhar performing with guitar at a live event' },
+  { src: '/images/gallery/denim-01.jpg', alt: 'Malhar playing acoustic guitar on a rooftop' },
+  { src: '/images/gallery/lake-02.jpg', alt: 'Malhar playing guitar under a tree by the water' },
   { src: '/images/gallery/live-03.jpg', alt: 'Malhar singing with an acoustic guitar at Sky Stories' },
+  { src: '/images/gallery/bw-01.jpg', alt: 'Black and white portrait of Malhar with his guitar' },
+  { src: '/images/gallery/denim-02.jpg', alt: 'Malhar mid-song on acoustic guitar' },
+  { src: '/images/gallery/lake-03.jpg', alt: 'Malhar singing outdoors by the lake' },
+  { src: '/images/gallery/live-02.jpg', alt: 'Malhar performing with guitar at a live event' },
+  { src: '/images/gallery/st-12.jpg', alt: 'Malhar singing with his eyes closed in the studio' },
+  { src: '/images/gallery/denim-03.jpg', alt: 'Malhar photographed against a wall in daylight' },
   { src: '/images/gallery/studio-01.jpg', alt: 'Malhar laughing while playing a travel guitar' },
+  { src: '/images/gallery/st-13.jpg', alt: 'Malhar looking upward in warm studio light' },
   { src: '/images/gallery/studio-02.jpg', alt: 'Malhar seated in warm studio light' },
-  { src: '/images/gallery/studio-03.jpg', alt: 'Portrait of Malhar Divekar' },
+  { src: '/images/gallery/st-14.jpg', alt: 'Close portrait of Malhar, arms crossed' },
   { src: '/images/gallery/studio-04.jpg', alt: 'Malhar in a printed hoodie, arms crossed' },
-  { src: '/images/gallery/studio-05.jpg', alt: 'Malhar photographed from the side' },
-  { src: '/images/gallery/studio-06.jpg', alt: 'Malhar looking upward in studio light' },
-  { src: '/images/gallery/studio-07.jpg', alt: 'Profile portrait of Malhar' },
-  { src: '/images/gallery/studio-08.jpg', alt: 'Malhar in the studio' },
-  { src: '/images/gallery/studio-09.jpg', alt: 'Malhar rolling up a sleeve, studio portrait' },
-  { src: '/images/gallery/studio-10.jpg', alt: 'Malhar looking down, studio portrait' },
-  { src: '/images/gallery/studio-11.jpg', alt: 'Malhar in warm studio light' },
 ]
+
 
 export type Destination = { name: string; country: string; lat: number; lng: number; home?: boolean }
 
