@@ -35,6 +35,11 @@ export default function Artist() {
               From an intimate Solo performance with voice and guitar to a Duo with harmonies or a full Trio, every
               format brings its own character to the stage.
               </p>
+              <p style={{ marginTop: 26 }}>
+                <a className="btn btn-ghost" href="/about">
+                  Read the full biography <span aria-hidden="true">↗</span>
+                </a>
+              </p>
             </div>
           </Reveal>
 

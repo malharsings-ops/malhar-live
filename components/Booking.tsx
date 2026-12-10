@@ -52,6 +52,8 @@ export default function Booking() {
   const videos = ownVideos ? f.videos : poolVideos
   // Twelve "coming soon" tiles read worse than no section at all.
   const hasStories = f.testimonials.some((t) => t.youtubeId)
+  // Numbered live, so hiding the stories section never leaves a gap in the sequence.
+  const listenStep = hasStories ? 4 : 3
 
   return (
     <>
@@ -146,7 +148,7 @@ Pick the lineup that suits your evening, watch it live, hear the songs and check
               <p className="sub-lead">
                 {ownVideos
                   ? 'Performances with this exact lineup. Tap any video to play it.'
-                  : 'Clips from recent shows. Tap any video to play it — footage of this exact lineup is on its way.'}
+                  : 'Clips of Malhar with his band, The Jolly Pipers. Tap any video to play it — footage of this exact lineup is on its way.'}
               </p>
               <VideoGrid videos={videos} />
               {f.custom && (
@@ -179,7 +181,7 @@ Pick the lineup that suits your evening, watch it live, hear the songs and check
           <Sparkles count={20} />
           <div className="container center" style={{ position: 'relative' }}>
             <Reveal>
-              <p className="eyebrow">Step 4 — hear the songs</p>
+              <p className="eyebrow">Step {listenStep} — hear the songs</p>
               <h2 className="h2">The songs he wrote himself.</h2>
               <p className="lead">
                 A live set leans on the Bollywood, Sufi, Indie Pop and Bhajans your guests already know. These are

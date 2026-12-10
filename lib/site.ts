@@ -36,17 +36,14 @@ export const repertoire = {
 export type Track = { id: string; title: string }
 
 export const tracks: Track[] = [
-  { id: '4eyKW8RTPKcDHIfx3eZbKx', title: 'Original Song 01' },
-  { id: '2SfnaN396Y8dv7jN522JVv', title: 'Original Song 02' },
-  { id: '18CZPRe60TkvepSP68Uo7t', title: 'Original Song 03' },
+  { id: '4eyKW8RTPKcDHIfx3eZbKx', title: 'Teri Raah' },
+  { id: '2SfnaN396Y8dv7jN522JVv', title: 'Kya Karu Main' },
+  { id: '18CZPRe60TkvepSP68Uo7t', title: 'Ye Raastien' },
 ]
 
 export type Video = { title: string; youtubeId?: string }
 
-/**
- * Real performance clips. These are the दी Jolly Pipers uploads from Malhar's
- * channel, so they are labelled by the event rather than by lineup.
- */
+/** Live clips of Malhar with his band, The Jolly Pipers, labelled by event. */
 export const reel: Video[] = [
   { title: 'Flame University Fest — show reel', youtubeId: 'SW0GNz8VCAk' },
   { title: 'Flame University Fest — full set', youtubeId: 'Gui4AgSkbFM' },
@@ -137,7 +134,7 @@ export const formats: Format[] = [
     id: 'band',
     number: '04',
     name: 'Bigger Band',
-    who: 'Enquire for a bigger band',
+    who: 'Four or more on stage',
     headline: 'Something bigger? Let us build it.',
     line: 'Custom lineup',
     tagline: 'Festivals, weddings and large stages. Tell us the occasion and we will shape a lineup around it.',
@@ -160,6 +157,51 @@ export const inclusions = {
     'Sound, lights and stage are arranged by the host, not included in the performance.',
     'Artist hospitality — travel, refreshments and a green room — to be provided by the host.',
   ],
+}
+
+/**
+ * Biographical facts, as Malhar gave them. Used by the /about page and by the
+ * structured data search engines and AI assistants read.
+ */
+export const bio = {
+  born: { year: '1996', place: 'Sangli, Maharashtra' },
+  activeSince: '2016',
+  genres: ['Bollywood', 'Sufi', 'Indie Pop', 'Bhajans', 'Indie'],
+  instruments: ['Vocals', 'Acoustic guitar'],
+  band: 'The Jolly Pipers',
+  formats: ['Solo', 'Duo', 'Trio', 'Full band'],
+  countries: ['India', 'Kuwait', 'Ghana'],
+  education: ['B.Com, Commerce', 'Diploma in Sound Engineering', 'Music therapy course'],
+  training: [
+    'Indian classical vocals — seven years',
+    'Acoustic guitar',
+    'Western vocals — under Shannon Donald',
+  ],
+}
+
+/** Durable achievements. Figures that date quickly are deliberately left out. */
+export const achievements = [
+  'Winner with Aviraj Chhetri and a Pune finalist at Times Fresh Face, The Times of India’s inter-collegiate talent hunt',
+  'Best Band award at a musical play competition, presented by composers Ajay–Atul',
+  'Finalist at Pune Idol',
+  'Young artist award at the Kothrud Sanskrutik Mahotsav, Pune (2019)',
+  'Performed before playback singer Mohammad Irfan',
+  'Winner of several college-level music competitions',
+  'Appeared in Harishchandrachi Factory, India’s official entry to the 82nd Academy Awards',
+  'Performed at Purushottam Karandak, Pune’s prestigious inter-collegiate one-act play competition',
+  'Acted in a state-level play',
+]
+
+/**
+ * Press. The clipping names Malhar and Aviraj Chhetri as winners; confirm with
+ * Malhar whether that was the campus round, the city final or the national one.
+ */
+export const press = {
+  title: 'Times Fresh Face',
+  org: 'The Times of India',
+  note: 'Named a winner with Aviraj Chhetri, and a finalist',
+  image: '/images/press-times-fresh-face.jpg',
+  alt: 'Newspaper clippings covering Malhar Divekar at Times Fresh Face, The Times of India inter-collegiate talent hunt',
 }
 
 /** Recognition. Confirm the exact official wording of the award with Malhar. */

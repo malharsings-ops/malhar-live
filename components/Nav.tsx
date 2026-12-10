@@ -94,6 +94,7 @@ export default function Nav() {
           </button>
           {explore && (
             <div id="explore-menu" className="explore-menu" onClick={() => setExplore(false)}>
+              <a href="/about">Full biography</a>
               <a href="/#about">About</a>
               <a href="/#watch">Videos</a>
               <a href="/#gallery">Photos</a>

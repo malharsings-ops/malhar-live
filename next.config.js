@@ -8,7 +8,6 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: '/about', destination: '/#about', permanent: false },
       { source: '/music', destination: '/#music', permanent: false },
       { source: '/gallery', destination: '/#gallery', permanent: false },
     ]

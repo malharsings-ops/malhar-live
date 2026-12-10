@@ -1,4 +1,4 @@
-import { award, destinations, gallery, site, tracks } from '@/lib/site'
+import { achievements, award, bio, destinations, gallery, site, tracks } from '@/lib/site'
 
 const base = 'https://malhar-live.vercel.app'
 
@@ -22,9 +22,9 @@ export default function StructuredData() {
         logo: `${base}/brand/malhar-full-copper.svg`,
         description:
           'Live performance project of Pune singer, songwriter and performer Malhar Divekar: Bollywood, Sufi, Indie Pop and Bhajans sung live with vocals and acoustic guitar, plus his own original music.',
-        genre: ['Bollywood', 'Sufi', 'Indie Pop', 'Bhajan', 'Acoustic', 'Indie'],
         foundingLocation: { '@type': 'Place', name: `${site.city}, India` },
         member: { '@id': `${base}/#artist` },
+        genre: bio.genres,
         sameAs,
         award: `${award.title} — ${award.event}, ${award.city} (${award.year})`,
         email: site.email,
@@ -35,12 +35,36 @@ export default function StructuredData() {
         '@type': 'Person',
         '@id': `${base}/#artist`,
         name: site.artist,
-        jobTitle: 'Singer-songwriter',
-        url: base,
+        givenName: 'Malhar',
+        familyName: 'Divekar',
+        jobTitle: ['Singer', 'Songwriter', 'Performer'],
+        description:
+          'Indian singer, songwriter and performer based in Pune. Performs Bollywood, Sufi, Indie Pop and Bhajans live with vocals and acoustic guitar, and releases his own original music. Over 1600 live shows since 2016 across India, Kuwait and Ghana.',
+        url: `${base}/about`,
+        mainEntityOfPage: `${base}/about`,
         image: gallery[0]?.src ? `${base}${gallery[0].src}` : undefined,
+        birthDate: bio.born.year,
+        birthPlace: { '@type': 'Place', name: bio.born.place },
+        nationality: { '@type': 'Country', name: 'India' },
+        homeLocation: { '@type': 'Place', name: `${site.city}, India` },
         address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'IN' },
-        award: `${award.title} — ${award.event}, ${award.city} (${award.year})`,
+        knowsAbout: [...bio.genres, 'Live performance', 'Songwriting', 'Sound engineering', 'Music therapy'],
+        hasCredential: bio.education.map((e) => ({
+          '@type': 'EducationalOccupationalCredential',
+          name: e,
+        })),
+        memberOf: { '@type': 'MusicGroup', name: bio.band },
+        performerIn: { '@id': `${base}/#act` },
+        award: achievements,
         sameAs,
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${base}/about#page`,
+        url: `${base}/about`,
+        name: `About ${site.artist}`,
+        mainEntity: { '@id': `${base}/#artist` },
+        isPartOf: { '@id': `${base}/#site` },
       },
       ...tracks.map((t) => ({
         '@type': 'MusicRecording',
