@@ -145,6 +145,10 @@ export async function getShows(): Promise<ShowsResult> {
 
     const data = (await res.json()) as { items?: GCalEvent[] }
     const items = data.items ?? []
+    // Diagnostic: colour ids only, never titles or places.
+    const colours: Record<string, number> = {}
+    for (const e of items) colours[e.colorId ?? 'none'] = (colours[e.colorId ?? 'none'] ?? 0) + 1
+    console.log(`[shows] ${items.length} upcoming events, colour ids: ${JSON.stringify(colours)}`)
     // Only the colour he marks gigs with. Events left on the calendar's default
     // colour carry no colorId at all, so personal entries drop out here.
     const picked = wantColor === 'any' ? items : items.filter((e) => e.colorId === wantColor)
