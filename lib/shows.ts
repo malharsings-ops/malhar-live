@@ -149,6 +149,17 @@ export async function getShows(): Promise<ShowsResult> {
     const colours: Record<string, number> = {}
     for (const e of items) colours[e.colorId ?? 'none'] = (colours[e.colorId ?? 'none'] ?? 0) + 1
     console.log(`[shows] ${items.length} upcoming events, colour ids: ${JSON.stringify(colours)}`)
+    // Diagnostic: field NAMES only, plus the value of any colour/label field.
+    const fields = new Set<string>()
+    const labelish: string[] = []
+    for (const e of items as Record<string, unknown>[]) {
+      for (const [k, v] of Object.entries(e)) {
+        fields.add(k)
+        if (/colou?r|label/i.test(k)) labelish.push(`${k}=${JSON.stringify(v)}`)
+      }
+    }
+    console.log(`[shows] event fields: ${[...fields].sort().join(',')}`)
+    console.log(`[shows] colour/label values: ${labelish.join(' | ') || 'none'}`)
     // Only the colour he marks gigs with. Events left on the calendar's default
     // colour carry no colorId at all, so personal entries drop out here.
     const picked = wantColor === 'any' ? items : items.filter((e) => e.colorId === wantColor)
