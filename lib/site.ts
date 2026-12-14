@@ -58,13 +58,8 @@ export const musicVideos: Video[] = [
   { title: 'Ye Raastein · Single', youtubeId: 'teuXH-YZhDM' },
 ]
 
-/** Shown on the booking page for any lineup that has no clips of its own yet. */
-export const poolVideos: Video[] = [
-  { title: 'Flame University Fest — show reel', youtubeId: 'SW0GNz8VCAk' },
-  { title: 'Ivy Lawns Flea Market', youtubeId: 'iVvomjWrHKM' },
-  { title: 'Flame University Fest — full set', youtubeId: 'Gui4AgSkbFM' },
-  { title: 'Ivy Lawns Flea Market — second set', youtubeId: 'ibD6qifIRyA' },
-]
+/** Shown on the booking page for any lineup that has no clips of its own yet: the same live Shorts. */
+export const poolVideos: Video[] = reel
 
 export type FormatId = 'solo' | 'duo' | 'trio' | 'band'
 
