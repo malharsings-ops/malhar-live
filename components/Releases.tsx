@@ -1,7 +1,8 @@
 import Reveal from './Reveal'
 import Sparkles from './Sparkles'
 import TrackSlider from './TrackSlider'
-import { site, tracks } from '@/lib/site'
+import VideoGrid from './VideoGrid'
+import { musicVideos, site, tracks } from '@/lib/site'
 
 export default function Releases() {
   if (!tracks.length) return null
@@ -26,6 +27,14 @@ export default function Releases() {
         <Reveal delay={100}>
           <TrackSlider />
         </Reveal>
+        {musicVideos.length > 0 && (
+          <Reveal delay={120}>
+            <div className="music-videos">
+              <p className="eyebrow">Music videos</p>
+              <VideoGrid videos={musicVideos} />
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   )

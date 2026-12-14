@@ -609,6 +609,42 @@ a {
   height: 100%;
   object-fit: cover;
 }
+/* YouTube Shorts: tall cards, a narrower grid, and a tall player. */
+.video-grid.shorts {
+  max-width: 820px;
+}
+/* On phones, Shorts swipe sideways instead of stacking three tall cards. */
+@media (max-width: 699px) {
+  .video-grid.shorts {
+    grid-auto-flow: column;
+    grid-auto-columns: 64%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .video-grid.shorts::-webkit-scrollbar {
+    display: none;
+  }
+  .video-grid.shorts .vcard {
+    scroll-snap-align: start;
+  }
+}
+.vcard.vertical .vthumb {
+  aspect-ratio: 9/16;
+}
+.lightbox .frame.vertical {
+  width: min(420px, 100%, calc(86vh * 9 / 16));
+  aspect-ratio: 9/16;
+}
+.music-videos {
+  margin-top: 56px;
+  text-align: left;
+}
+.music-videos .eyebrow {
+  text-align: center;
+  margin-bottom: 18px;
+}
 .play {
   position: relative;
   width: 58px;

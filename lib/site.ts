@@ -41,13 +41,21 @@ export const tracks: Track[] = [
   { id: '18CZPRe60TkvepSP68Uo7t', title: 'Ye Raastien' },
 ]
 
-export type Video = { title: string; youtubeId?: string }
+/** `vertical` marks a YouTube Short (9:16): it gets a tall card and a tall player. */
+export type Video = { title: string; youtubeId?: string; vertical?: boolean }
 
-/** Live clips of Malhar with his band, The Jolly Pipers, labelled by event. */
+/** Live clips of Malhar with his band, The Jolly Pipers (YouTube Shorts). */
 export const reel: Video[] = [
-  { title: 'Flame University Fest — show reel', youtubeId: 'SW0GNz8VCAk' },
-  { title: 'Flame University Fest — full set', youtubeId: 'Gui4AgSkbFM' },
-  { title: 'Ivy Lawns Flea Market', youtubeId: 'iVvomjWrHKM' },
+  { title: '3-piece band · The Jolly Pipers', youtubeId: 'Y7so7FHomb4', vertical: true },
+  { title: '5-piece band · The Jolly Pipers', youtubeId: 'CeTH4_u28_c', vertical: true },
+  { title: 'The energy we bring · 3-piece band', youtubeId: '5MKw2CXbtvk', vertical: true },
+]
+
+/** Malhar's original music videos, shown under "Songs from the heart". */
+export const musicVideos: Video[] = [
+  { title: 'Teri Raah · Single, 2026', youtubeId: '1ySd7wA4jf8' },
+  { title: 'Kya Karu Main · Single, 2025', youtubeId: '_wfg9cuMZbk' },
+  { title: 'Ye Raastein · Single', youtubeId: 'teuXH-YZhDM' },
 ]
 
 /** Shown on the booking page for any lineup that has no clips of its own yet. */

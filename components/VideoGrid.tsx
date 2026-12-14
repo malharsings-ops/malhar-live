@@ -3,13 +3,13 @@
 import { useEffect, useState } from 'react'
 import type { Video } from '@/lib/site'
 
-function VideoCard({ video, onOpen }: { video: Video; onOpen: (id: string) => void }) {
+function VideoCard({ video, onOpen }: { video: Video; onOpen: (v: Video) => void }) {
   const id = video.youtubeId
   return (
     <button
-      className="vcard"
+      className={`vcard${video.vertical ? ' vertical' : ''}`}
       disabled={!id}
-      onClick={() => id && onOpen(id)}
+      onClick={() => id && onOpen(video)}
       aria-label={id ? `Play ${video.title}` : `${video.title} (coming soon)`}
     >
       <span className="vthumb">
@@ -30,7 +30,7 @@ function VideoCard({ video, onOpen }: { video: Video; onOpen: (id: string) => vo
 
 /** A responsive grid of YouTube cards with a shared lightbox player. */
 export default function VideoGrid({ videos }: { videos: Video[] }) {
-  const [playing, setPlaying] = useState<string | null>(null)
+  const [playing, setPlaying] = useState<Video | null>(null)
 
   useEffect(() => {
     if (!playing) return undefined
@@ -41,7 +41,7 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
 
   return (
     <>
-      <div className="video-grid">
+      <div className={`video-grid${videos.length && videos.every((v) => v.vertical) ? ' shorts' : ''}`}>
         {videos.map((v) => (
           <VideoCard key={v.title} video={v} onOpen={setPlaying} />
         ))}
@@ -51,10 +51,10 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
           <button className="lightbox-close" aria-label="Close video" onClick={() => setPlaying(null)}>
             ✕
           </button>
-          <div className="frame" onClick={(e) => e.stopPropagation()}>
+          <div className={`frame${playing.vertical ? ' vertical' : ''}`} onClick={(e) => e.stopPropagation()}>
             <iframe
               title="Video"
-              src={`https://www.youtube-nocookie.com/embed/${playing}?autoplay=1&rel=0`}
+              src={`https://www.youtube-nocookie.com/embed/${playing.youtubeId}?autoplay=1&rel=0`}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
             />
