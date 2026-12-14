@@ -84,9 +84,11 @@ screenshot it at desktop (1440) and phone (390) width.
 
 ## Shows from Google Calendar
 
-`lib/shows.ts`. Malhar uses his **own existing calendar** and colours gigs
-**Tangerine**; only events with `colorId === "6"` are published, so personal
-entries never reach the site. Read via a **service account**, so the calendar
+`lib/shows.ts`. Malhar uses his **own existing calendar** (malharlive96@gmail.com)
+and starts gig titles with **"Gig"** ("Gig: Swami Math Show"); only those
+events are published, so personal entries never reach the site. Colours do NOT
+work: his calendar uses Google's event *labels*, which the Calendar API does not
+return (no colorId, no label field — verified 2026-12-14). Read via a **service account**, so the calendar
 stays private — do not switch this to a public calendar and an API key, which
 would expose every event on it.
 
@@ -94,10 +96,10 @@ would expose every event on it.
 GOOGLE_CALENDAR_ID        his calendar id
 GOOGLE_SA_EMAIL           service account email, shared on the calendar read-only
 GOOGLE_SA_PRIVATE_KEY     its private key (PEM; \n escapes are handled)
-GOOGLE_CALENDAR_COLOR_ID  optional, defaults to "6"
+GOOGLE_CALENDAR_COLOR_ID  optional, also accept this legacy colour id
 ```
 
-Title → venue, Location → city. A Tangerine event with "private" in its title
+Title (minus "Gig") → venue, Location → city. A Gig event with "private" in its title
 (or Private visibility) is never listed: only its date reaches the client, as
 `booked`, and locks as "Booked" on the calendar. Re-read every 10 minutes. Any failure logs and
 falls back to `liveShows` rather than breaking the page. Once a calendar is

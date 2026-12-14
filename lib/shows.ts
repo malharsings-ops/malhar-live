@@ -3,9 +3,12 @@ import { liveShows, type Show } from './site'
 /**
  * Upcoming shows, read from Malhar's own Google Calendar.
  *
- * He already colour-codes gigs **Tangerine**, so only those are published.
- * Everything else on the calendar — personal events, anything not a public
- * show — is ignored. Google's colour id for Tangerine is "6".
+ * Only events whose TITLE starts with "Gig" ("Gig: Swami Math Show",
+ * "Gig - Yolo", "gig Akasa") are published; the marker is stripped from the
+ * venue name. Everything else on the calendar is ignored.
+ *
+ * (Colours can't be used: his calendar uses Google's newer event *labels*, and
+ * the Calendar API returns no colorId or label for them — checked 2026-12-14.)
  *
  * Two ways to connect, set in Vercel's environment variables:
  *
@@ -21,13 +24,13 @@ import { liveShows, type Show } from './site'
  *      GOOGLE_CALENDAR_ID
  *      GOOGLE_CALENDAR_KEY
  *
- * Private gigs: a Tangerine event with "private" anywhere in its title (or one
+ * Private gigs: a "Gig" event with "private" anywhere in its title (or one
  * whose visibility is set to Private) is never listed. Only its DATE reaches the
  * site, where it locks as "Booked" — no title, venue or city leaves the server.
  *
  * Optional:
- *      GOOGLE_CALENDAR_COLOR_ID  defaults to "6" (Tangerine).
- *                                Set to "any" to publish every event.
+ *      GOOGLE_CALENDAR_COLOR_ID  if set, ALSO accept events with this legacy
+ *                                colour id. Unset by default.
  */
 
 type GCalEvent = {
@@ -41,7 +44,8 @@ type GCalEvent = {
 
 /** Mirrors the `export const revalidate` literal in the page files. */
 const REVALIDATE = 600
-const TANGERINE = '6'
+/** "Gig: Venue", "Gig - Venue", "gig Venue" → captures "Venue". */
+const GIG = /^\s*gig\b[\s:\-–—|]*/i
 
 export type ShowsResult = {
   shows: Show[]
@@ -58,9 +62,11 @@ function toShow(e: GCalEvent): Show | null {
   const raw = e.start?.date ?? e.start?.dateTime
   if (!raw || !e.summary) return null
   if (e.status === 'cancelled' || isPrivate(e)) return null
+  const venue = e.summary.replace(GIG, '').trim()
+  if (!venue) return null
   return {
     date: raw.slice(0, 10),
-    venue: e.summary.trim(),
+    venue,
     // "Sky Stories, Baner, Pune" -> "Pune"
     city: e.location?.split(',').pop()?.trim() || '',
   }
@@ -112,7 +118,7 @@ export async function getShows(): Promise<ShowsResult> {
   const apiKey = process.env.GOOGLE_CALENDAR_KEY
   const saEmail = process.env.GOOGLE_SA_EMAIL
   const saKey = process.env.GOOGLE_SA_PRIVATE_KEY
-  const wantColor = process.env.GOOGLE_CALENDAR_COLOR_ID ?? TANGERINE
+  const wantColor = process.env.GOOGLE_CALENDAR_COLOR_ID
 
   if (!id || (!apiKey && !(saEmail && saKey))) return { shows: liveShows, booked: [], fromCalendar: false }
 
@@ -145,24 +151,10 @@ export async function getShows(): Promise<ShowsResult> {
 
     const data = (await res.json()) as { items?: GCalEvent[] }
     const items = data.items ?? []
-    // Diagnostic: colour ids only, never titles or places.
-    const colours: Record<string, number> = {}
-    for (const e of items) colours[e.colorId ?? 'none'] = (colours[e.colorId ?? 'none'] ?? 0) + 1
-    console.log(`[shows] ${items.length} upcoming events, colour ids: ${JSON.stringify(colours)}`)
-    // Diagnostic: field NAMES only, plus the value of any colour/label field.
-    const fields = new Set<string>()
-    const labelish: string[] = []
-    for (const e of items as Record<string, unknown>[]) {
-      for (const [k, v] of Object.entries(e)) {
-        fields.add(k)
-        if (/colou?r|label/i.test(k)) labelish.push(`${k}=${JSON.stringify(v)}`)
-      }
-    }
-    console.log(`[shows] event fields: ${[...fields].sort().join(',')}`)
-    console.log(`[shows] colour/label values: ${labelish.join(' | ') || 'none'}`)
-    // Only the colour he marks gigs with. Events left on the calendar's default
-    // colour carry no colorId at all, so personal entries drop out here.
-    const picked = wantColor === 'any' ? items : items.filter((e) => e.colorId === wantColor)
+    // Only events he has titled "Gig ...". Everything personal drops out here.
+    const picked = items.filter(
+      (e) => GIG.test(e.summary ?? '') || (!!wantColor && e.colorId === wantColor),
+    )
     const live = picked.filter((e) => e.status !== 'cancelled')
     const shows = live.map(toShow).filter((s): s is Show => s !== null)
     const booked = [

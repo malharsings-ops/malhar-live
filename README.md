@@ -78,16 +78,21 @@ reintroducing something already decided against.
 
 ## Show dates from Google Calendar
 
-Malhar keeps using **his existing calendar**, exactly as he does now. He
-already colours gigs **Tangerine** — only those events go on the website.
-Everything else on his calendar is ignored and **nothing becomes public**.
+Malhar keeps using **his existing calendar**. Any event whose title starts
+with **Gig** goes on the website — everything else on his calendar is ignored
+and **nothing becomes public**.
 
-Add a tangerine event, it appears on the site within ten minutes. Put
-**Private** in the title ("Private Solo Lonavala") and the site only shows
+    Gig: Swami Math Show          → listed as a show
+    Gig: Private Solo Lonavala    → date shows as Booked only
+    Hair Appointment              → ignored
+
+(Colours/labels can't be used — Google doesn't share event labels with other
+apps.) Add a Gig event, it appears on the site within ten minutes. Put
+**Private** in the title ("Gig: Private Solo Lonavala") and the site only shows
 that date as **Booked** — no name, venue or city. Move it,
 the site moves it. Delete it, it goes.
 
-- Event **title** → the venue
+- Event **title**, without "Gig:" → the venue
 - Event **Location** → the city (the part after the last comma)
 
 ### Setting it up, once
@@ -115,9 +120,8 @@ the site moves it. Delete it, it goes.
 
 **4. Redeploy.**
 
-Optional: `GOOGLE_CALENDAR_COLOR_ID` changes which colour is published —
-`6` is Tangerine and is the default. Set it to `any` to publish every event,
-which you almost certainly do not want on a personal calendar.
+Optional: `GOOGLE_CALENDAR_COLOR_ID` also publishes events with that legacy
+colour id. It is unset by default, and labels don't count.
 
 Once connected, the sample dates stop appearing for good. If he has no
 upcoming gigs the site says so plainly instead of inventing any.
