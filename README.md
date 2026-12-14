@@ -82,7 +82,9 @@ Malhar keeps using **his existing calendar**, exactly as he does now. He
 already colours gigs **Tangerine** — only those events go on the website.
 Everything else on his calendar is ignored and **nothing becomes public**.
 
-Add a tangerine event, it appears on the site within ten minutes. Move it,
+Add a tangerine event, it appears on the site within ten minutes. Put
+**Private** in the title ("Private Solo Lonavala") and the site only shows
+that date as **Booked** — no name, venue or city. Move it,
 the site moves it. Delete it, it goes.
 
 - Event **title** → the venue

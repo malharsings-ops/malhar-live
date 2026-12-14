@@ -19,7 +19,15 @@ const TABS = [
   ['contact', 'Enquire'],
 ] as const
 
-export default function Booking({ shows = [], allowSamples = true }: { shows?: Show[]; allowSamples?: boolean }) {
+export default function Booking({
+  shows = [],
+  booked = [],
+  allowSamples = true,
+}: {
+  shows?: Show[]
+  booked?: string[]
+  allowSamples?: boolean
+}) {
   const [fid, setFid] = useState<FormatId>('solo')
   const [pickOpen, setPickOpen] = useState(false)
   const detail = useRef<HTMLDivElement>(null)
@@ -199,6 +207,7 @@ Pick the lineup that suits your evening, watch it live, hear the songs and check
       <Calendar
         id="live"
         shows={shows}
+        bookedDates={booked}
         allowSamples={allowSamples}
         showLive
         eyebrow="Catch us live"

@@ -97,7 +97,9 @@ GOOGLE_SA_PRIVATE_KEY     its private key (PEM; \n escapes are handled)
 GOOGLE_CALENDAR_COLOR_ID  optional, defaults to "6"
 ```
 
-Title → venue, Location → city. Re-read every 10 minutes. Any failure logs and
+Title → venue, Location → city. A Tangerine event with "private" in its title
+(or Private visibility) is never listed: only its date reaches the client, as
+`booked`, and locks as "Booked" on the calendar. Re-read every 10 minutes. Any failure logs and
 falls back to `liveShows` rather than breaking the page. Once a calendar is
 connected `fromCalendar` is true and **sample dates are never shown again** —
 an empty list renders an honest "no dates announced" message.

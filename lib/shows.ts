@@ -21,6 +21,10 @@ import { liveShows, type Show } from './site'
  *      GOOGLE_CALENDAR_ID
  *      GOOGLE_CALENDAR_KEY
  *
+ * Private gigs: a Tangerine event with "private" anywhere in its title (or one
+ * whose visibility is set to Private) is never listed. Only its DATE reaches the
+ * site, where it locks as "Booked" — no title, venue or city leaves the server.
+ *
  * Optional:
  *      GOOGLE_CALENDAR_COLOR_ID  defaults to "6" (Tangerine).
  *                                Set to "any" to publish every event.
@@ -41,14 +45,19 @@ const TANGERINE = '6'
 
 export type ShowsResult = {
   shows: Show[]
+  /** Dates of private gigs, YYYY-MM-DD only. Shown as "Booked", never named. */
+  booked: string[]
   /** True once a calendar is connected. Sample dates are then never shown. */
   fromCalendar: boolean
 }
 
+const isPrivate = (e: GCalEvent) =>
+  e.visibility === 'private' || e.visibility === 'confidential' || /private/i.test(e.summary ?? '')
+
 function toShow(e: GCalEvent): Show | null {
   const raw = e.start?.date ?? e.start?.dateTime
   if (!raw || !e.summary) return null
-  if (e.status === 'cancelled' || e.visibility === 'private') return null
+  if (e.status === 'cancelled' || isPrivate(e)) return null
   return {
     date: raw.slice(0, 10),
     venue: e.summary.trim(),
@@ -105,7 +114,7 @@ export async function getShows(): Promise<ShowsResult> {
   const saKey = process.env.GOOGLE_SA_PRIVATE_KEY
   const wantColor = process.env.GOOGLE_CALENDAR_COLOR_ID ?? TANGERINE
 
-  if (!id || (!apiKey && !(saEmail && saKey))) return { shows: liveShows, fromCalendar: false }
+  if (!id || (!apiKey && !(saEmail && saKey))) return { shows: liveShows, booked: [], fromCalendar: false }
 
   const params = new URLSearchParams({
     timeMin: new Date().toISOString(),
@@ -119,7 +128,7 @@ export async function getShows(): Promise<ShowsResult> {
   try {
     if (saEmail && saKey) {
       const token = await serviceAccountToken(saEmail, saKey)
-      if (!token) return { shows: liveShows, fromCalendar: false }
+      if (!token) return { shows: liveShows, booked: [], fromCalendar: false }
       headers.Authorization = `Bearer ${token}`
     } else if (apiKey) {
       params.set('key', apiKey)
@@ -131,7 +140,7 @@ export async function getShows(): Promise<ShowsResult> {
     )
     if (!res.ok) {
       console.error(`[shows] Google Calendar returned ${res.status}`)
-      return { shows: liveShows, fromCalendar: false }
+      return { shows: liveShows, booked: [], fromCalendar: false }
     }
 
     const data = (await res.json()) as { items?: GCalEvent[] }
@@ -139,10 +148,19 @@ export async function getShows(): Promise<ShowsResult> {
     // Only the colour he marks gigs with. Events left on the calendar's default
     // colour carry no colorId at all, so personal entries drop out here.
     const picked = wantColor === 'any' ? items : items.filter((e) => e.colorId === wantColor)
-    const shows = picked.map(toShow).filter((s): s is Show => s !== null)
-    return { shows, fromCalendar: true }
+    const live = picked.filter((e) => e.status !== 'cancelled')
+    const shows = live.map(toShow).filter((s): s is Show => s !== null)
+    const booked = [
+      ...new Set(
+        live
+          .filter(isPrivate)
+          .map((e) => (e.start?.date ?? e.start?.dateTime)?.slice(0, 10))
+          .filter((d): d is string => !!d),
+      ),
+    ]
+    return { shows, booked, fromCalendar: true }
   } catch (err) {
     console.error('[shows] could not read Google Calendar:', err)
-    return { shows: liveShows, fromCalendar: false }
+    return { shows: liveShows, booked: [], fromCalendar: false }
   }
 }

@@ -12,6 +12,6 @@ export const metadata: Metadata = {
 export const revalidate = 600
 
 export default async function BookPage() {
-  const { shows, fromCalendar } = await getShows()
-  return <Booking shows={shows} allowSamples={!fromCalendar} />
+  const { shows, booked, fromCalendar } = await getShows()
+  return <Booking shows={shows} booked={booked} allowSamples={!fromCalendar} />
 }

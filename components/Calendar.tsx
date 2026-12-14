@@ -40,6 +40,8 @@ type Props = {
   shows?: Show[]
   /** False once a live calendar is connected — then an empty list means empty. */
   allowSamples?: boolean
+  /** Private gig dates from the calendar. Locked as "Booked", never named. */
+  bookedDates?: string[]
 }
 
 export default function Calendar({
@@ -51,6 +53,7 @@ export default function Calendar({
   showsOnly = false,
   shows: realShows = [],
   allowSamples = true,
+  bookedDates = [],
 }: Props = {}) {
   const [today, setToday] = useState<Date | null>(null)
   const [view, setView] = useState<{ y: number; m: number } | null>(null)
@@ -63,7 +66,10 @@ export default function Calendar({
     setView({ y: d.getFullYear(), m: d.getMonth() })
   }, [])
 
-  const booked = useMemo(() => new Set(bookings.map((b) => b.date)), [])
+  const booked = useMemo(
+    () => new Set([...bookings.map((b) => b.date), ...bookedDates]),
+    [bookedDates],
+  )
   const shows: Show[] = useMemo(() => {
     if (!(showLive || showsOnly) || !today) return []
     if (realShows.length) return realShows
